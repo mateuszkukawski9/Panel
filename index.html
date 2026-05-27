@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="pl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#2f7d58" />
+    <title>Panel dnia</title>
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Osobisty dashboard</p>
+          <h1>Panel dnia</h1>
+        </div>
+        <div class="date-controls" aria-label="Sterowanie datą">
+          <button class="icon-button" id="prevDate" type="button" aria-label="Poprzedni dzień">
+            <span aria-hidden="true">‹</span>
+          </button>
+          <label class="date-picker">
+            <span>Data</span>
+            <input id="activeDate" type="date" />
+          </label>
+          <button class="icon-button" id="nextDate" type="button" aria-label="Następny dzień">
+            <span aria-hidden="true">›</span>
+          </button>
+        </div>
+      </header>
+
+      <nav class="view-tabs" aria-label="Widoki dashboardu">
+        <button data-view="day" class="active" type="button">Dzień</button>
+        <button data-view="week" type="button">Tydzień</button>
+        <button data-view="month" type="button">Miesiąc</button>
+        <button data-view="goals" type="button">Cele</button>
+        <button data-view="investments" type="button">Inwestycje</button>
+      </nav>
+
+      <main>
+        <section class="summary-strip" aria-label="Podsumowanie">
+          <article>
+            <span class="summary-label">Dzisiaj</span>
+            <strong id="todayDone">0/0</strong>
+            <small>zadań zamkniętych</small>
+          </article>
+          <article>
+            <span class="summary-label">Tydzień</span>
+            <strong id="weekLoad">0</strong>
+            <small>aktywnych spraw</small>
+          </article>
+          <article>
+            <span class="summary-label">Cele</span>
+            <strong id="goalAverage">0%</strong>
+            <small>średni postęp</small>
+          </article>
+          <article>
+            <span class="summary-label">Inwestycje</span>
+            <strong id="investmentCount">0</strong>
+            <small>notatek / pozycji</small>
+          </article>
+        </section>
+
+        <section class="workspace">
+          <aside class="command-panel" aria-label="Szybkie dodawanie">
+            <div class="panel-heading">
+              <h2>Szybki wpis</h2>
+              <p>Dodaj sprawę do konkretnego obszaru życia.</p>
+            </div>
+            <form id="taskForm" class="stacked-form">
+              <label>
+                <span>Nazwa</span>
+                <input id="taskTitle" type="text" placeholder="np. projekt na studia" required />
+              </label>
+              <div class="form-grid">
+                <label>
+                  <span>Obszar</span>
+                  <select id="taskCategory">
+                    <option value="private">Prywatne</option>
+                    <option value="studies">Studia</option>
+                    <option value="work">Praca</option>
+                    <option value="investments">Inwestycje</option>
+                    <option value="longterm">Longterm</option>
+                  </select>
+                </label>
+                <label>
+                  <span>Priorytet</span>
+                  <select id="taskPriority">
+                    <option value="high">Wysoki</option>
+                    <option value="medium" selected>Średni</option>
+                    <option value="low">Niski</option>
+                  </select>
+                </label>
+              </div>
+              <div class="form-grid">
+                <label>
+                  <span>Data</span>
+                  <input id="taskDate" type="date" required />
+                </label>
+                <label>
+                  <span>Godzina</span>
+                  <input id="taskTime" type="time" />
+                </label>
+              </div>
+              <button class="primary-action" type="submit">Dodaj zadanie</button>
+            </form>
+
+            <div class="focus-box">
+              <div class="panel-heading">
+                <h2>Intencja dnia</h2>
+                <p>Jedno zdanie, które ustawia kierunek.</p>
+              </div>
+              <textarea id="dailyNote" rows="5" placeholder="Dzisiaj najważniejsze jest..."></textarea>
+            </div>
+
+            <div class="sync-box">
+              <div class="panel-heading">
+                <h2>Przenoszenie danych</h2>
+                <p>Eksportuj plan na komputerze i importuj go na telefonie.</p>
+              </div>
+              <div class="sync-actions">
+                <button class="secondary-action" id="exportData" type="button">Eksport</button>
+                <button class="secondary-action" id="importData" type="button">Import</button>
+              </div>
+              <input id="importFile" type="file" accept="application/json,.json" hidden />
+              <p class="helper-text" id="syncStatus">Dane są zapisane lokalnie na tym urządzeniu.</p>
+            </div>
+          </aside>
+
+          <section class="content-panel" id="content" aria-live="polite"></section>
+        </section>
+      </main>
+    </div>
+
+    <template id="emptyStateTemplate">
+      <div class="empty-state">
+        <strong>Tu jeszcze nic nie ma.</strong>
+        <span>Dodaj pierwszy wpis z panelu po lewej stronie.</span>
+      </div>
+    </template>
+
+    <script src="app.js"></script>
+  </body>
+</html>
